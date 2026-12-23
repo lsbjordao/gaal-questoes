@@ -255,6 +255,7 @@ function toggleTopicFilter(id){
 
 function renderReaderCard(q){
  const card=el('div','reader-expanded-card');
+ card.dataset.id=q.id;card.dataset.topics=(q.topics||[]).join('|');
  
  // Header with source and a copy-only identifier control.
  const header=el('div','reader-card-header');
