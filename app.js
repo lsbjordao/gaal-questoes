@@ -445,7 +445,51 @@ function normalizeMatrixInput(value){
 function normalizeField(mode,operation,key,value){
  return matrixField(mode,operation,key)?normalizeMatrixInput(value):String(value);
 }
+// Readable names for the inputs of "Equation from its elements" (labels as in the calculator).
+const conicFieldLabels={
+ conicData:bi('Dados do enunciado','Given data'),
+ elCenter:bi('Centro','Center'),
+ elFocus:bi('Foco','Focus'),
+ elFocus2:bi('Outro foco','Other focus'),
+ elVertex:bi('Vértice','Vertex'),
+ elPoint:bi('Ponto A','Point A'),
+ elPoint2:bi('Ponto B','Point B'),
+ elPoint3:bi('Ponto C','Point C'),
+ elRadius:bi('Raio','Radius'),
+ elA:bi('Semieixo a','Semi-axis a'),
+ elB:bi('Semieixo b','Semi-axis b'),
+ elDirectrix:bi('Diretriz','Directrix'),
+ elTangent:bi('Reta tangente','Tangent line'),
+ elAsymptote:bi('Assíntota','Asymptote'),
+ elAsymptote2:bi('Outra assíntota','Other asymptote'),
+ elLength:bi('Comprimento do eixo real','Length of the transverse axis'),
+ elAxis:bi('Direção do eixo','Axis direction'),
+ elAxisVector:bi('Vetor do eixo','Axis vector')
+};
+const conicValueLabels={
+ hyperbolaCenterFocusVertex:bi('Hipérbole: centro, foco e vértice','Hyperbola: center, focus and vertex'),
+ hyperbolaFociVertex:bi('Hipérbole: dois focos e um vértice','Hyperbola: two foci and a vertex'),
+ hyperbolaFociPoint:bi('Hipérbole: dois focos e um ponto','Hyperbola: two foci and a point'),
+ hyperbolaCenterAxes:bi('Hipérbole: centro e semieixos','Hyperbola: center and semi-axes'),
+ hyperbolaAsymptotes:bi('Hipérbole: assíntotas e eixo real','Hyperbola: asymptotes and transverse axis'),
+ ellipseCenterFocusVertex:bi('Elipse: centro, foco e vértice','Ellipse: center, focus and vertex'),
+ ellipseFociVertex:bi('Elipse: dois focos e um vértice','Ellipse: two foci and a vertex'),
+ ellipseFociPoint:bi('Elipse: dois focos e um ponto','Ellipse: two foci and a point'),
+ ellipseCenterAxes:bi('Elipse: centro e semieixos','Ellipse: center and semi-axes'),
+ parabolaFocusDirectrix:bi('Parábola: foco e diretriz','Parabola: focus and directrix'),
+ parabolaVertexFocus:bi('Parábola: vértice e foco','Parabola: vertex and focus'),
+ parabolaVertexDirectrix:bi('Parábola: vértice e diretriz','Parabola: vertex and directrix'),
+ circleCenterRadius:bi('Circunferência: centro e raio','Circle: center and radius'),
+ circleCenterPoint:bi('Circunferência: centro e um ponto','Circle: center and a point'),
+ circleCenterTangent:bi('Circunferência: centro e reta tangente','Circle: center and tangent line'),
+ circleDiameter:bi('Circunferência: extremos do diâmetro','Circle: endpoints of a diameter'),
+ circlePoints:bi('Circunferência: três pontos','Circle: three points'),
+ horizontal:bi('Horizontal','Horizontal'),
+ vertical:bi('Vertical','Vertical'),
+ oblique:bi('Inclinada','Slanted')
+};
 function calculatorInputPreview(mode,key,value){
+ if(mode==='conics'&&(key==='conicData'||key==='elAxis'))return conicValueLabels[value]||value;
  if(mode==='graphical-analysis'&&key==='scene'){
   try{
    const scene=JSON.parse(value);
@@ -460,7 +504,7 @@ const PROTOCOL_OPERATIONS={
  vectors:{dot:['a','b'],norm:['a'],angle:['a','b'],triple:['a','b','c'],cross:['a','b'],proj:['a','b']},
  systems:{solve:['a','b'],consistency:['a'],cramer:['equations'],discuss:['paramEquations','parameter']},
  transform:{apply:['a','b'],identify:['a']},
- conics:{analyze:['equation'],metricRelations:['metricType'],tangentParameter:['tangentConic','tangentLine','tangentSymbol'],ellipseEquilateral:[],hyperbolaEquilateral:[]},
+ conics:{analyze:['equation'],fromElements:['conicData'],metricRelations:['metricType'],tangentParameter:['tangentConic','tangentLine','tangentSymbol'],ellipseEquilateral:[],hyperbolaEquilateral:[]},
  constraints:{complete:['a','propertyA','b','propertyB','expression'],dimensions:['nRows','nCols','pCols'],expressionDeterminant:['exprOrder','exprDetA','exprDet']},
  parameters:{
   orthogonal:['u','vectorV','symbol'],coplanar:['u','vectorV','w','symbol'],
@@ -481,7 +525,7 @@ const PROTOCOL_OPERATIONS={
  scientific:{evaluate:['expression']}
 };
 // Optional inputs are sent only when filled in.
-const PROTOCOL_OPTIONAL={constraints:{expressionDeterminant:['exprDetB','exprDetC','exprSymmetric']}};
+const PROTOCOL_OPTIONAL={conics:{fromElements:['elCenter','elFocus','elFocus2','elVertex','elPoint','elPoint2','elPoint3','elRadius','elA','elB','elDirectrix','elTangent','elAsymptote','elAsymptote2','elLength','elAxis','elAxisVector']},constraints:{expressionDeterminant:['exprDetB','exprDetC','exprSymmetric']}};
 const operationLabels={"rank":bi("Posto e nulidade","Rank and nullity"),"expression":UI_LANG==='en'?"Expression with A, B and C":"Expressão com A, B e C","inv":tr("Matriz inversa"),"det":tr("Determinante"),"matmul":tr("Multiplicação de matrizes"),"classify":tr("Classificar matriz"),"transpose":tr("Transposta"),"dot":tr("Produto escalar"),"norm":tr("Norma"),"angle":tr("Ângulo"),"triple":tr("Produto misto"),"solve":tr("Resolver sistema Ax = b"),"apply":tr("Aplicar transformação"),"identify":tr("Identificar transformação"),"analyze":tr("Analisar cônica"),"metricRelations":tr("Relações métricas"),"tangentParameter":tr("Tangência com parâmetro"),"ellipseEquilateral":tr("Elipse equilátera"),"hyperbolaEquilateral":tr("Hipérbole equilátera"),"complete":tr("Completar matrizes"),"dimensions":tr("Dimensões de produto"),"orthogonal":tr("Ortogonalidade"),"coplanar":tr("Coplanaridade"),"directed":tr("Vetor direcionado"),"interpretTriple":tr("Interpretar produto misto"),"intersect":tr("Interseção reta/plano"),"distancePlane":tr("Distância ponto/plano"),"distanceLine":tr("Distância ponto/reta"),"linePoints":tr("Reta por dois pontos"),"planeRelation":tr("Posição relativa de planos"),"lineAnalysis":tr("Análise de retas"),"plane":tr("Plano por três pontos")};
 const modeLabels={"matrices":tr("Matrizes"),"vectors":tr("Vetores"),"systems":tr("Sistemas lineares"),"transform":tr("Transformações"),"conics":tr("Cônicas"),"constraints":tr("Restrições"),"parameters":tr("Parâmetros"),"spatial":tr("Geometria espacial"),"graph3d":tr("Gráfico 3D")};
 modeLabels['graphical-analysis']=bi('Análise Gráfica','Graphical Analysis');
@@ -493,7 +537,7 @@ Object.assign(operationLabels,{
  cross:bi('Produto vetorial','Cross product'),proj:bi('Projeção de u sobre v','Projection of u onto v'),
  consistency:bi('Condições sobre b para haver solução','Conditions on b for a solution to exist'),cramer:bi('Regra de Cramer','Cramer’s rule'),
  discuss:bi('Discutir sistema com parâmetro','Discuss a system with a parameter'),expressionDeterminant:bi('Determinante de expressão','Determinant of an expression'),
- evaluate:bi('Calcular expressão','Evaluate expression')
+ evaluate:bi('Calcular expressão','Evaluate expression'),fromElements:bi('Equação pelos elementos','Equation from its elements')
 });
 operationLabels.plot=bi('Parábola e reta com parâmetro','Parabola and parameterized line');
 const operations=Object.entries(PROTOCOL_OPERATIONS).flatMap(([mode,ops])=>Object.entries(ops).map(([op,fields])=>[mode,op,modeLabels[mode]+' · '+(operationLabels[op]||op),fields,PROTOCOL_OPTIONAL[mode]?.[op]||[]]));
@@ -548,7 +592,7 @@ function calculatorPanel(q,panelId='calculator-panel',independent=false){
    const value=normalizeField(op[0],op[1],key,prefill[key]??'');
    if(readOnly){control.dataset.protocolValue=value;control.textContent=calculatorInputPreview(op[0],key,value);}
    else{control.value=value;control.placeholder=key==='equations'?tr('Uma equação por linha, ex.: 2x+y=5'):matrixField(op[0],op[1],key)?'2, 1\n1, 3':'1, 2';}
-   const l=el(readOnly?'span':'label',readOnly?'muted':'',key==='scene'?bi('Expressões e parâmetros','Expressions and parameters'):key==='equations'?tr('Equações do sistema'):key.toUpperCase()+(optional?bi(' (opcional)',' (optional)'):''));
+   const l=el(readOnly?'span':'label',readOnly?'muted':'',key==='scene'?bi('Expressões e parâmetros','Expressions and parameters'):key==='equations'?tr('Equações do sistema'):conicFieldLabels[key]?conicFieldLabels[key]:key.toUpperCase()+(optional?bi(' (opcional)',' (optional)'):''));
    if(readOnly){l.id=control.id+'-label';control.setAttribute('aria-labelledby',l.id);}else l.htmlFor=control.id;
    row.append(l,control);form.append(row);controls[key]=control;
   }
@@ -617,6 +661,8 @@ function calculatorPanel(q,panelId='calculator-panel',independent=false){
  if(readOnly)actions.append(go);else actions.append(destination,go,copy);
  root.append(readOnly?operationPreview:select,hint,form,actions,feedback);
  if(!readOnly)root.append(uriText);
+ // "Equation from its elements" arrived in 1.3.0; every other operation works from 1.1.0.
+ if((mapping?.steps||[]).some(step=>step.operation==='fromElements'))requirement.textContent=bi('Requer a AGLA Calculator 1.3.0 ou mais recente instalada.','Requires AGLA Calculator 1.3.0 or later installed.');
  if(readOnly)root.append(requirement);
  else root.append(el('p','warn',tr('Requer a versão com suporte ao protocolo AGLA URI v1. A versão web precisa estar atualizada separadamente.')));
  refreshLink();return root;
