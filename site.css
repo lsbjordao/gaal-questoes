@@ -3,7 +3,7 @@
 .site-intro h1{margin:0 0 8px;font-size:26px;line-height:1.25}
 .site-intro p{margin:0 0 8px;line-height:1.6;color:var(--muted)}
 .site-intro a,.credit-line a{color:var(--accent)}
-.sidebar-about{flex:1 0 100%;color:var(--side-text);font-size:13px}
+.sidebar-about{order:1;flex:1 0 100%;color:var(--side-text);font-size:13px}
 .sidebar-about:focus-visible{outline:2px solid #70c9b8;outline-offset:2px}
 .credit-line{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 .credit-line p{margin:0 0 4px}

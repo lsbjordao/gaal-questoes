@@ -357,7 +357,7 @@ body.dark .source-badge[href]:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   flex-shrink: 0;
   padding: 10px 2px 0;
@@ -370,7 +370,7 @@ body.dark .source-badge[href]:hover {
   flex: 1 0 100%;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
 }
 
 .calculator-target-label {
