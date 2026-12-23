@@ -376,6 +376,7 @@ function creditLine(q){
  if(c.reference)foot.append(el('p','',bi('Referência citada no livro: ','Reference cited in the book: ')+c.reference));
  if(c.reconstructed)foot.append(el('p','',bi('Enunciado reconstruído a partir da resolução original.','Question text reconstructed from the original solution.')));
  const link=el('a','',bi('Link desta questão','Link to this question'));link.href='?'+new URLSearchParams({q:q.id});foot.append(link);
+ if(window.gaalFeedbackButton)foot.append(window.gaalFeedbackButton(q));
  return foot;
 }
 

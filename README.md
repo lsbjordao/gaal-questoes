@@ -18,7 +18,7 @@ Não há uma licença única para o repositório. Cada questão mostra sua autor
 
 Detalhes em [Sobre, autoria e licenças](https://lsbjordao.github.io/gaal-questoes/sobre.html). As fórmulas usam MathJax (Apache 2.0).
 
-Encontrou um erro ou quer pedir a remoção de uma questão? [Abra um aviso](https://github.com/lsbjordao/agla-calc/issues) com o link da questão.
+Encontrou um erro ou quer pedir a remoção de uma questão? Use o botão “Comentar ou apontar erro” na própria questão ou [abra um aviso](https://github.com/lsbjordao/gaal-questoes/issues).
 
 ---
 

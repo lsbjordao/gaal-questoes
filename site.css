@@ -7,6 +7,14 @@
 .sidebar-about:focus-visible{outline:2px solid #70c9b8;outline-offset:2px}
 .credit-line{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 .credit-line p{margin:0 0 4px}
+.feedback-open{display:block;margin-top:12px;font-size:13px}
+.feedback-dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text)}
+.feedback-dialog::backdrop{background:#0009}
+.feedback-dialog form{display:grid;gap:14px}.feedback-dialog h2,.feedback-dialog p{margin:0}.feedback-dialog h2{font-size:20px}
+.feedback-field{display:grid;gap:6px;font-size:13px;font-weight:650}
+.feedback-field select,.feedback-field textarea{width:100%;font:inherit;font-weight:400;font-size:15px}.feedback-field textarea{resize:vertical}
+.feedback-note,.feedback-status{font-size:13px;line-height:1.55;color:var(--muted)}.feedback-status{color:var(--text)}.feedback-status:empty{display:none}
+.feedback-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 [lang-block]{display:none}
 html[lang="pt-BR"] [lang-block="pt"],html[lang="en"] [lang-block="en"]{display:block}
 body.about{display:block;padding:32px 20px 60px}
